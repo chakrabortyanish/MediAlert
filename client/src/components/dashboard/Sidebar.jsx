@@ -34,6 +34,11 @@ export default function Sidebar({
     setMobileOpen(false);
   };
 
+  const handleCollapseToggle = () => {
+    if(!collapsed) return;
+    setCollapsed((prev) => !prev);
+  }
+
   return (
     <>
       {/* Mobile Backdrop */}
@@ -47,23 +52,40 @@ export default function Sidebar({
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed max-h-screen h-screen inset-y-0 left-0 z-50 flex flex-col bg-white border-r border-slate-200/80 transition-all duration-300 ease-in-out lg:static ${
+        className={`fixed min-h-screen h-screen inset-y-0 left-0 z-50 flex flex-col bg-white border-r border-slate-200/80 transition-all duration-300 ease-in-out lg:static ${
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         } ${collapsed ? "lg:w-20" : "w-68"}`}
       >
         {/* Brand Header */}
-        <div className="h-18 px-4 flex items-center justify-between border-b border-slate-100">
+        <div className="h-18 px-3 flex items-center justify-between border-b border-slate-100">
           <button
             type="button"
-            onClick={() => handleSelect("dashboard")}
-            className="flex items-center gap-3 overflow-hidden text-left"
+            className={`flex items-center overflow-hidden text-left ${
+              collapsed ? "w-full" : "gap-3"
+            }`}
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shrink-0 shadow-md shadow-blue-600/20">
-              <Pill className="text-white -rotate-12" size={20} />
+            <div
+              onClick={handleCollapseToggle}
+              className={`group h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-600/20 transition-all ${
+                collapsed ? "w-full cursor-pointer" : "w-10 shrink-0"
+              }`}
+            >
+              <Pill
+                className={`text-white -rotate-12 transition-opacity ${
+                  collapsed ? "group-hover:hidden" : ""
+                }`}
+                size={20}
+              />
+              {collapsed && (
+                <ChevronRight
+                  className="hidden group-hover:block text-white font-bold"
+                  size={20}
+                />
+              )}
             </div>
 
             {!collapsed && (
-              <div className="truncate">
+              <div className="truncate flex flex-col leading-none">
                 <span className="text-xl font-bold tracking-tight text-slate-900 block leading-none">
                   Pill<span className="text-blue-600">Sync</span>
                 </span>
@@ -78,21 +100,23 @@ export default function Sidebar({
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100"
+            className="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
             aria-label="Close sidebar"
           >
             <X size={20} />
           </button>
 
           {/* Desktop Collapse Button */}
-          <button
-            type="button"
-            onClick={() => setCollapsed((prev) => !prev)}
-            className="hidden lg:flex w-7 h-7 rounded-lg border border-slate-200 items-center justify-center text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition-colors"
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          >
-            {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
-          </button>
+          {!collapsed && (
+            <button
+              type="button"
+              onClick={() => setCollapsed((prev) => !prev)}
+              className="hidden lg:flex w-[22px] h-[30px] cursor-pointer rounded-lg border border-slate-200 items-center justify-center text-slate-500 hover:text-blue-600 hover:bg-slate-50 transition-colors shrink-0 ml-2"
+              aria-label="Collapse sidebar"
+            >
+              <ChevronLeft size={15} />
+            </button>
+          )}
         </div>
 
         {/* Navigation Items */}

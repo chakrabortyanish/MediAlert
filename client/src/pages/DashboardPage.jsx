@@ -202,6 +202,7 @@ export default function DashboardPage() {
   };
 
   return (
+    <>
     <div className="h-screen flex bg-slate-50/80 text-slate-800">
       <Sidebar
         activeTab={activeTab}
@@ -289,5 +290,7 @@ export default function DashboardPage() {
         editingMed={editingMed}
       />
     </div>
+
+    </>
   );
 }
