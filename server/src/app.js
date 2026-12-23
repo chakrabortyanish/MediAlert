@@ -1,8 +1,14 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import helmet from "helmet";
+import path from "path";
 
 export const app = express();
+
+// Security middleware
+app.use(helmet());
+
 //Allow client requests
 app.use(
   cors({
@@ -19,8 +25,3 @@ app.use("/uploads", express.static(path.join(process.cwd(),"uploads")));
 app.use(cookieParser());
 
 //routes
-app.use("/api/recruiter", recruiterRouter);
-app.use("/api/jobs", jobRouter);
-app.use("/api/applications", applicationRouter);
-app.use("/api/cv", CVRouter);
-app.use("/api/notifications", notificationRouter);

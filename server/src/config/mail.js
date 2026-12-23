@@ -1,0 +1,2 @@
+//! Configure Nodemailer SMTP transporter
+
