@@ -41,7 +41,7 @@ export const updateProfile = async (req, res) => {
     try {
 
         const { name, email, timezone } = req.body;
-console.log("Update profile request body:", req.user._id);
+
         const updateData = {};
 
         if (name !== undefined) {
