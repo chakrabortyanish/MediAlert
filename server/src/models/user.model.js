@@ -25,12 +25,6 @@ const userSchema = new mongoose.Schema(
       required: [true, "Password is required"],
     },
 
-    tokenVersion: {
-      type: Number,
-      default: 0,
-      required: true,
-    },
-
     timezone: {
       type: String,
       default: "Asia/Kolkata",

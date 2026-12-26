@@ -4,9 +4,6 @@ import cookieParser from "cookie-parser";
 import helmet from "helmet";
 import path from "path";
 
-// import routes
-import { authRoutes } from "./routes/index.js";
-
 export const app = express();
 
 // Security middleware
@@ -37,4 +34,9 @@ app.get("/", (req, res) => {
 //! routes
 
 // Authentication routes
+import { authRoutes } from "./routes/index.js";
 app.use("/api/v1/auth", authRoutes);
+
+// User routes
+import {userRoutes} from "./routes/index.js";
+app.use("/api/v1/user", userRoutes);

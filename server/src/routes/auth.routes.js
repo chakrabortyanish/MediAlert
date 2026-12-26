@@ -7,15 +7,15 @@ import {
     // getCurrentUser
 } from "../controllers/index.js";
 
-// import {
-//     signupSchema,
-//     loginSchema,
-//     validate
-// } from "../validations/index.js";
+import {
+    signupSchema,
+    loginSchema,
+    validate
+} from "../validators/index.js";
 
-// import {
-//     protect
-// } from "../middlewares/index.js";
+import {
+    protect
+} from "../middleware/index.js";
 
 import { rateLimit } from "express-rate-limit";
 
@@ -27,7 +27,7 @@ const authLimiter = rateLimit({
 
     windowMs: 15 * 60 * 1000,
 
-    limit: 20,
+    limit: 10,
 
     standardHeaders: true,
 
@@ -43,8 +43,8 @@ const authLimiter = rateLimit({
 // Signup
 router.post(
     "/signup",
-    // authLimiter,
-    // validate(signupSchema),
+    authLimiter,
+    validate(signupSchema),
     signup
 );
 
@@ -52,8 +52,8 @@ router.post(
 // Login
 router.post(
     "/login",
-    // authLimiter,
-    // validate(loginSchema),
+    authLimiter,
+    validate(loginSchema),
     login
 );
 
@@ -61,17 +61,17 @@ router.post(
 // Get current user
 // router.get(
 //     "/me",
-//     // protect,
+//     protect,
 //     getCurrentUser
 // );
 
 
 // Logout
-// router.post(
-//     "/logout",
-//     protect,
-//     logout
-// );
+router.post(
+    "/logout",
+    protect,
+    logout
+);
 
 
 export default router;

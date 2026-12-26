@@ -5,7 +5,7 @@ const generateToken = (user, res) => {
     const token = jwt.sign(
         {
             userId: user._id,
-            tokenVersion: user.tokenVersion
+            email: user.email,
         },
 
         process.env.JWT_SECRET,
@@ -27,6 +27,8 @@ const generateToken = (user, res) => {
 
         path: "/"
     });
+
+    return token;
 };
 
 export default generateToken;

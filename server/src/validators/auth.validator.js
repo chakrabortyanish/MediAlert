@@ -38,7 +38,7 @@ export const loginSchema = z.object({
         .email("Invalid email address"),
 
     password: z.string()
-        .min(1, "Password is required")
+        .min(6, "Password must contain at least 6 characters")
         .refine(
             (value) => Buffer.byteLength(value, "utf8") <= 72,
             "Password is too long"
